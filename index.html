@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Lead the Pulse is an original browser arcade game about reading motion, adapting to shifting sectors, and choosing your upgrades.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <title>Lead the Pulse — Predict the exit</title>
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Lead the Pulse home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>LEAD <b>THE PULSE</b></span>
+      </a>
+      <div class="header-actions">
+        <span class="event-label"><span class="live-dot"></span> VECTOR CIRCUIT / 05 SECTORS</span>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="eyebrow"><span>01 / PREDICTIVE AIM</span><span class="eyebrow-rule"></span><span>FIVE SECTORS · ONE CIRCUIT</span></div>
+        <h1 id="intro-title">See the path.<br><em>Own the exit.</em></h1>
+        <p>Read each pulse, intercept its hidden exit, and keep your circuit alive. New sectors change the rules; your upgrades shape the route.</p>
+        <button class="hero-start" id="hero-start" type="button">ENTER CIRCUIT <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <div class="content-grid">
+        <section class="game-card" aria-label="Lead the Pulse game">
+          <div class="game-topline">
+            <div class="arena-caption"><span class="caption-icon">◈</span> SECTOR <span id="sector-number">01</span> / <span id="sector-name">ORBIT</span></div>
+            <div class="arena-date" id="arena-date">TODAY'S CIRCUIT</div>
+          </div>
+
+          <div class="hud" aria-label="Game statistics">
+            <div class="hud-item"><span class="hud-label">INTEGRITY</span><strong id="integrity-value">06<span class="hud-unit">/ 06</span></strong></div>
+            <div class="hud-item"><span class="hud-label">SCORE</span><strong id="score-value">00000</strong></div>
+            <div class="hud-item"><span class="hud-label">STREAK</span><strong id="streak-value">00<span class="hud-unit">x</span></strong></div>
+            <div class="hud-item"><span class="hud-label">PULSES</span><strong id="wave-value">00<span class="hud-unit">/ 25</span></strong></div>
+          </div>
+
+          <div class="arena-frame">
+            <canvas id="arena" width="960" height="540" tabindex="0" aria-label="Track the pulse and click its predicted exit on the far side of cover while it is hidden."></canvas>
+            <div class="screen-overlay" id="ready-overlay">
+              <div class="overlay-content">
+                <span class="overlay-kicker">TRACK / PREDICT / INTERCEPT</span>
+                <div class="overlay-symbol" aria-hidden="true"><span></span><span></span><span></span></div>
+                <h2>Read the motion.<br>Lead the pulse.</h2>
+                <p>Click the far edge of cover while the pulse is hidden. Survive five sectors; choose an upgrade between each one.</p>
+                <button class="primary-button" id="start-button" type="button">ENTER CIRCUIT <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div class="screen-overlay hidden" id="choice-overlay">
+              <div class="overlay-content choice-content">
+                <span class="overlay-kicker" id="choice-kicker">SECTOR CLEAR</span>
+                <h2>Choose your next edge.</h2>
+                <p id="choice-description">The circuit shifts. Pick one upgrade to carry into the next sector.</p>
+                <div class="choice-grid" id="choice-grid"></div>
+              </div>
+            </div>
+            <div class="screen-overlay hidden" id="result-overlay">
+              <div class="overlay-content result-content">
+                <span class="overlay-kicker" id="result-kicker">CIRCUIT COMPLETE</span>
+                <h2 id="result-title">Good read.</h2>
+                <div class="result-score" id="result-score">00000</div>
+                <div class="result-stats"><span id="result-hits">0 INTERCEPTS</span><span id="result-sector">0 SECTORS</span><span id="result-streak">0 BEST STREAK</span></div>
+                <div class="result-actions">
+                  <label class="initials-field">CALLSIGN <input id="callsign" type="text" maxlength="3" pattern="[A-Za-z0-9]{1,3}" value="ACE" autocomplete="off" spellcheck="false" aria-label="Callsign, up to three letters or numbers"></label>
+                  <button class="secondary-button" id="save-button" type="button">SAVE SCORE</button>
+                  <button class="primary-button" id="replay-button" type="button">NEW CIRCUIT <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-footer">
+            <div class="instruction"><span class="instruction-key">◎</span><span>TRACK THE PULSE <b>→</b> FIRE AT THE FAR EDGE WHILE HIDDEN</span></div>
+            <span class="status-message" id="status-message" role="status" aria-live="polite">READY WHEN YOU ARE</span>
+          </div>
+        </section>
+
+        <aside class="side-card" aria-labelledby="board-heading">
+          <div class="side-top"><span class="side-kicker">CIRCUIT MAP</span><span class="side-symbol" aria-hidden="true">✳</span></div>
+          <div class="sector-list" id="sector-list" aria-label="Sector progression"></div>
+          <div class="active-modifier"><span class="side-kicker">CURRENT CONDITIONS</span><strong id="modifier-name">STRAIGHT PATH</strong><p id="modifier-description">Read a visible trajectory and aim at the far edge.</p></div>
+          <div class="upgrade-list" id="upgrade-list" aria-label="Chosen upgrades"><span class="side-kicker">YOUR UPGRADES</span><p>No upgrades yet.</p></div>
+          <div class="board-top"><span class="side-kicker">DAILY LOCAL BOARD</span><h2 id="board-heading">The board<span>.</span></h2></div>
+          <p class="board-explainer">The same pulse sequence each UTC day. Your choices change how it plays.</p>
+          <div class="board-day" id="board-day">TODAY</div>
+          <ol class="leaderboard" id="board-list"></ol>
+          <p class="board-empty" id="board-empty">No scores yet. Set the pace.</p>
+          <div class="side-bottom"><span>THIS BROWSER ONLY · NO ACCOUNT</span><a id="board-link" href="?board=1" target="_blank" rel="noopener">FULL BOARD ↗</a></div>
+        </aside>
+      </div>
+      <p class="page-note">Original vector shapes and generated tones. Play is free, offline-ready, and requires no login.</p>
+    </main>
+  </div>
+</body>
+</html>
